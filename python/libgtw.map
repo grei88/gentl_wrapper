@@ -1,0 +1,2 @@
+/* Exporte der libgtw.so: nur die C-API */
+{ global: gtw_*; local: *; };

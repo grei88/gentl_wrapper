@@ -1,0 +1,29 @@
+# Doxygen-Konfiguration. Aufruf im Hauptverzeichnis: doxygen docs/Doxyfile
+# Ergebnis: build/doxygen/html/index.html. Jede undokumentierte Stelle wird als Warnung gemeldet.
+PROJECT_NAME           = gentl_wrapper
+PROJECT_BRIEF          = "Kameras über GenTL-Producer, mit C-API und C++-Headerdatei"
+OUTPUT_DIRECTORY       = build/doxygen
+OUTPUT_LANGUAGE        = German
+INPUT                  = include src examples examples/standalone tests README.md third_party/miniz/README.md third_party/pugixml/README.md third_party/pugixml/LICENSE.md
+FILE_PATTERNS          = *.h *.hpp *.c *.cpp *.md
+RECURSIVE              = NO
+USE_MDFILE_AS_MAINPAGE = README.md
+EXCLUDE_SYMBOLS        = GTW_X GTW_O GTW_M SAME SIGNATURE FIXED
+EXTRACT_ALL            = NO
+EXTRACT_PRIVATE        = NO
+EXTRACT_STATIC         = NO
+EXTRACT_ANON_NSPACES   = NO
+JAVADOC_AUTOBRIEF      = YES
+QUIET                  = YES
+WARNINGS               = YES
+WARN_IF_UNDOCUMENTED   = YES
+WARN_IF_DOC_ERROR      = YES
+WARN_IF_INCOMPLETE_DOC = YES
+WARN_NO_PARAMDOC       = YES
+WARN_LOGFILE           = build/doxygen/warnings.txt
+GENERATE_HTML          = YES
+GENERATE_LATEX         = NO
+SOURCE_BROWSER         = YES
+MACRO_EXPANSION        = YES
+PREDEFINED             = __cplusplus _WIN32 GTW_DYNAMIC "GC=Error" "EXPORT=" "GTW_GENTL_FUNCTIONS(M,O)="
+ALIASES                = "MEMORY=MEMORY"

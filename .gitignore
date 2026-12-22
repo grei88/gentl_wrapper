@@ -1,0 +1,11 @@
+/build*/
+/out/
+/examples/standalone/build*/
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+*.log
+# Dateien der Kamerahersteller gehören nicht ins Repo
+*.cti
+/local/

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gentl-wrapper"
+version = "@PROJECT_VERSION@"
+description = "Industriekameras über einen GenTL-Producer (.cti) verwenden"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["licenses/*"]
+
+[project.optional-dependencies]
+numpy = ["numpy"]
+
+[tool.setuptools]
+packages = ["gtw"]
+
+[tool.setuptools.package-data]
+gtw = ["gtw.dll", "libgtw.so"]
