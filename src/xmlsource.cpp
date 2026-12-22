@@ -135,8 +135,15 @@ std::string loadXml(const std::vector<std::string>& urls, const ReadMemory& read
             } else if (url.kind == XmlUrl::Kind::local) {
                 if (url.length == 0 || url.length > maxXmlSize) throw Failure(GTW_ERR_INVALID_DATA, "invalid length");
                 data.resize(static_cast<size_t>(url.length));
-                for (size_t pos = 0; pos < data.size(); pos += readBlock)
-                    read(url.address + pos, data.data() + pos, std::min(readBlock, data.size() - pos));
+                // Der SVS-Producer liefert die XML der Module System bis Device nur in einem Stück,
+                // manche Geräte nur in kleinen Blöcken. Deshalb erst alles, dann blockweise.
+                try {
+                    read(url.address, data.data(), data.size());
+                } catch (const Failure&) {
+                    if (data.size() <= readBlock) throw;
+                    for (size_t pos = 0; pos < data.size(); pos += readBlock)
+                        read(url.address + pos, data.data() + pos, std::min(readBlock, data.size() - pos));
+                }
             } else {
                 throw Failure(GTW_ERR_UNSUPPORTED, "URL is not supported");
             }

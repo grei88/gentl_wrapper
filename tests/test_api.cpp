@@ -211,6 +211,10 @@ void testFeatures(const char* cti, Mock& mock) {
     size_t size = 2;
     CHECK(gtw_get_string(camera, "Mode", text, &size) == GTW_ERR_BUFFER_TOO_SMALL && size == 3);
     CHECK(gtw_get_string(camera, "Mode", text, &size) == GTW_OK && !std::strcmp(text, "On"));
+    // Features vertragen kürzere Antworten, der Rest gilt als null (SVS-Producer bei Texten).
+    mock.shortRead = true;
+    CHECK(gtw_get_int(camera, "Width", &i) == GTW_OK && i == 640);
+    mock.shortRead = false;
     unsigned char raw[4];
     size = 0;
     CHECK(gtw_get_data(camera, "Width", nullptr, &size) == GTW_OK && size == 4);
@@ -712,7 +716,7 @@ int main(int argc, char** argv) {
         std::puts("Mock-Producer nicht geladen");
         return 2;
     }
-    CHECK(gtw_version() == 0x010801);
+    CHECK(gtw_version() == 0x010802);
     testErrors(argv[1], *mock);
     testCameras(argv[1], *mock);
     testFeatures(argv[1], *mock);

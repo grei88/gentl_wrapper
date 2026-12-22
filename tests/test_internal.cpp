@@ -132,6 +132,24 @@ void testLoad() {
     char url[64];
     std::snprintf(url, sizeof url, "Local:a.xml;100;%zx", xml.size());
     CHECK(loadXml({"File:unavailable.xml", "http://x/y.xml", url}, memory) == xml);
+    // nur in einem Stück lesbar (SVS) oder nur in Blöcken (Gerät mit kleinem Puffer)
+    const std::string large = xml + std::string(10000, ' ');
+    char largeUrl[64];
+    std::snprintf(largeUrl, sizeof largeUrl, "local:b.xml;100;%zx", large.size());
+    int reads = 0;
+    const auto whole = [&](uint64_t address, void* data, size_t size) {
+        ++reads;
+        if (address != 0x100 || size != large.size()) throw Failure(GTW_ERR_UNSUPPORTED, "GC_ERR_NOT_IMPLEMENTED");
+        std::memcpy(data, large.data(), size);
+    };
+    CHECK(loadXml({largeUrl}, whole) == large && reads == 1);
+    reads = 0;
+    const auto blocks = [&](uint64_t address, void* data, size_t size) {
+        ++reads;
+        if (size > 4096) throw Failure(GTW_ERR_IO, "too large");
+        std::memcpy(data, large.data() + (address - 0x100), size);
+    };
+    CHECK(loadXml({largeUrl}, blocks) == large && reads == 1 + static_cast<int>((large.size() + 4095) / 4096));
     CHECK(statusOf([&] { loadXml({}, none); }) == GTW_ERR_NOT_FOUND);
     CHECK(statusOf([&] { loadXml({url}, none); }) == GTW_ERR_IO);
     CHECK(statusOf([&] { loadXml({"local:a.xml;0;FFFFFFFFFFFF"}, none); }) == GTW_ERR_INVALID_DATA);

@@ -2,7 +2,7 @@
 
 Kleine C/C++-Bibliothek, die Industriekameras über einen GenTL-Producer (`.cti`) findet, einstellt und Bilder aufnimmt. Nach außen gibt es eine C-API, damit sie sich in verschiedene Programme einbinden lässt, dazu eine Headerdatei für C++ und ein Modul für Python.
 
-**Status:** Version 1.8.1. Producer laden und ihre Angaben abfragen, Kameras auflisten und öffnen, Features wie `ExposureTime` über ihren Namen lesen und schreiben, Befehle ausführen, Kategorienbaum und Selektoren abfragen, direkter Registerzugriff, Bilder mit Chunk-Daten aufnehmen, Events der Kamera empfangen, Dateien in der Kamera lesen und schreiben. Der Dateizugriff ist bisher nur mit dem Mock-Producer getestet. Unter Linux bisher nur mit dem Mock-Producer getestet. Fehlertexte sind englisch. Die C-API bleibt innerhalb von 1.x kompatibel.
+**Status:** Version 1.8.2. Producer laden und ihre Angaben abfragen, Kameras auflisten und öffnen, Features wie `ExposureTime` über ihren Namen lesen und schreiben, Befehle ausführen, Kategorienbaum und Selektoren abfragen, direkter Registerzugriff, Bilder mit Chunk-Daten aufnehmen, Events der Kamera empfangen, Dateien in der Kamera lesen und schreiben. Der Dateizugriff ist bisher nur mit dem Mock-Producer getestet. Unter Linux bisher nur mit dem Mock-Producer getestet. Fehlertexte sind englisch. Die C-API bleibt innerhalb von 1.x kompatibel.
 
 | Producer (Windows) | Getestet mit |
 |---|---|

@@ -40,6 +40,16 @@ public:
      */
     void read(uint64_t address, void* data, size_t size) const;
     /**
+     * @brief Liest für die Features: Liefert der Producer weniger Byte, wird der Rest mit Nullen gefüllt.
+     *
+     * Der SVS-Producer gibt bei Texten der Module nur so viele Byte zurück, wie der Text lang ist.
+     * @param address Adresse
+     * @param data    Speicher
+     * @param size    Zahl der Byte
+     * @throws Failure bei Fehlern oder gar keinem Byte
+     */
+    void readPadded(uint64_t address, void* data, size_t size) const;
+    /**
      * @brief Schreibt genau size Byte und zählt den Schreibzugriff.
      * @param address Adresse
      * @param data    Die Daten

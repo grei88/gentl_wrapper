@@ -30,7 +30,7 @@
 /** @brief Nebenversion, steigt mit neuen Funktionen. */
 #define GTW_VERSION_MINOR 8
 /** @brief Fehlerbehebungen ohne neue Funktionen. */
-#define GTW_VERSION_PATCH 1
+#define GTW_VERSION_PATCH 2
 
 #ifdef __cplusplus
 extern "C" {

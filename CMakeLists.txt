@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.21)
-project(gentl_wrapper VERSION 1.8.1 LANGUAGES C CXX)
+project(gentl_wrapper VERSION 1.8.2 LANGUAGES C CXX)
 
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
   message(FATAL_ERROR "gentl_wrapper unterstützt nur 64 Bit (x86-64)")

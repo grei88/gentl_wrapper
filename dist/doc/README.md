@@ -1,4 +1,4 @@
-# gentl_wrapper 1.8.1: API-Dokumentation
+# gentl_wrapper 1.8.2: API-Dokumentation
 
 C-API von gentl_wrapper: Kameras über einen GenTL-Producer (.cti) verwenden.
 

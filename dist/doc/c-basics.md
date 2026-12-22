@@ -31,7 +31,7 @@ Nebenversion, steigt mit neuen Funktionen.
 ### GTW_VERSION_PATCH
 
 ```cpp
-#define GTW_VERSION_PATCH 1
+#define GTW_VERSION_PATCH 2
 ```
 
 Fehlerbehebungen ohne neue Funktionen.
